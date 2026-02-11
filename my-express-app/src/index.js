@@ -1,4 +1,7 @@
 import express from "express";
+
+//syy miks koko paska ei toiminut bruhhh
+import cors from 'cors';
 // Import the logic from our new module
 import {
   getItems,
@@ -16,6 +19,8 @@ const app = express();
 const port = 3000;
 
 app.use(express.json());
+app.use(cors());
+app.use(express.static('public'));
 
 // API root
 app.get("/", (req, res) => {
